@@ -7,7 +7,7 @@ import java.util.Scanner;
 public class MainPart1 {
 
     public static ArrayList<Integer> listaIds = new ArrayList<>();
-    public static ArrayList<Integer[]> listaUnicaConConteo = new ArrayList<>();
+    public static ArrayList<Integer[]> listaTop3 = new ArrayList<>();
 
     public static void main(String[] args) {
 
@@ -19,10 +19,38 @@ public class MainPart1 {
     }
 
     private static void guardarTop3IdsMasComunes() {
-        listaIds.sort((a,b) -> a.compareTo(b));
+        Integer idAux = 0;
+        Integer[] idConContador1 = { 0, 0 };
+        Integer[] idConContador2 = { 0, 0 };
+        Integer[] idConContador3 = { 0, 0 };
+        int contador = 1;
+
+        listaIds.sort((a, b) -> a.compareTo(b));
         System.out.println(listaIds);
 
-        //continuar recorriendo la lista, crear 3 variables que guarden el top 3 y que al terminar el conteo de un id compare entre los 3
+        // continuar recorriendo la lista, crear 3 variables que guarden el top 3 y que
+        // al terminar el conteo de un id compare entre los 3
+
+        for (Integer id : listaIds) {
+            if (id != idAux) {
+                if (idConContador1[0] != id && contador > idConContador1[1]) {
+                    idConContador1[0] = idAux;
+                    idConContador1[1] = contador;
+                } else if (idConContador2[0] != id && contador > idConContador2[1]) {
+                    idConContador2[0] = idAux;
+                    idConContador2[1] = contador;
+                } else if (idConContador3[0] != id && contador > idConContador3[1]) {
+                    idConContador3[0] = idAux;
+                    idConContador3[1] = contador;
+                }
+                idAux = id;
+                contador = 1;
+            } else {
+                contador++;
+            }
+
+        }
+        System.out.println(idConContador1.toString() + " " + idConContador2.toString() + " " + idConContador3.toString());
     }
 
     private static void leerFichero() {
